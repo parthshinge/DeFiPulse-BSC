@@ -1,6 +1,26 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DeFiPulse BSC 🟡
 
-## Getting Started
+**DeFiPulse BSC** is a premium DeFi dashboard designed for the Binance Smart Chain ecosystem. It provides users with advanced tools for yield aggregation, portfolio tracking, and gas-optimized token swapping, wrapped in a high-end "Dark Glassmorphism" aesthetic.
+
+![DeFiPulse Preview](https://via.placeholder.com/1200x600/050505/F3BA2F?text=DeFiPulse+BSC+Preview)
+
+## 🚀 Features
+
+*   **Real-Time Data**: Integrates with **DeFiLlama API** to display live Total Value Locked (TVL) and BNB market price.
+*   **Yield Aggregator**: automated strategies to find the highest yields on BSC.
+*   **Interactive Swap UI**: A functional mock-up of a token swap interface with real-time conversion logic.
+*   **Premium Design**: Custom-built **Glassmorphism** UI system using Vanilla CSS variables for easy theming.
+*   **Smooth Navigation**: Single-page application experience with smooth scrolling and responsive layout.
+
+## 🛠️ Tech Stack
+
+*   **Framework**: [Next.js 14](https://nextjs.org/) (App Router)
+*   **Language**: [TypeScript](https://www.typescriptlang.org/)
+*   **Styling**: Pure CSS Modules & CSS Variables (No Tailwind)
+*   **Data Fetching**: Server Components for SEO-friendly data retrieval.
+*   **Font**: [Outfit](https://fonts.google.com/specimen/Outfit) (Google Fonts)
+
+## 🏁 Getting Started
 
 First, run the development server:
 
@@ -10,27 +30,22 @@ npm run dev
 yarn dev
 # or
 pnpm dev
-# or
-bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🎨 Design System
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The project uses a dedicated design system defined in `globals.css`:
 
-## Learn More
+*   **Primary Color**: Binance Gold (`#F3BA2F`)
+*   **Background**: Deep Space Gradient (`radial-gradient`)
+*   **Components**: Glass panels with backdrop-blur and saturation boost.
 
-To learn more about Next.js, take a look at the following resources:
+## 🤝 Contributing
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Contributions are welcome! Please feel free to submit a Pull Request.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 📄 License
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project is licensed under the MIT License.

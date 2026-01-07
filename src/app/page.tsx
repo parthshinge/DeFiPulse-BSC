@@ -1,6 +1,7 @@
 import Image from "next/image";
 import styles from "./page.module.css";
 import Navbar from "@/components/Navbar";
+import SwapInterface from "@/components/SwapInterface";
 
 async function getDeFiData() {
   try {
@@ -98,7 +99,7 @@ export default async function Home() {
             </p>
           </div>
 
-          <div id="swap" className={`glass-panel ${styles.featureCard}`}>
+          <div className={`glass-panel ${styles.featureCard}`}>
             <div className={styles.featureIcon}>⚡</div>
             <h3 className={styles.featureTitle}>Smart Swaps</h3>
             <p className={styles.featureDesc}>
@@ -114,6 +115,16 @@ export default async function Home() {
             </p>
           </div>
         </div>
+      </section>
+
+      <section id="swap" className="container" style={{ padding: '4rem 1rem' }}>
+        <h2 style={{ fontSize: '2.5rem', textAlign: 'center', marginBottom: '1rem' }}>
+          Instant Swap
+        </h2>
+        <p style={{ textAlign: 'center', color: '#888', marginBottom: '3rem' }}>
+          Best rates on Binance Smart Chain with zero extra fees.
+        </p>
+        <SwapInterface />
       </section>
 
       <footer style={{
