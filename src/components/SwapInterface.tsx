@@ -7,8 +7,8 @@ export default function SwapInterface() {
     const [toAmount, setToAmount] = useState('');
     const [isSwapping, setIsSwapping] = useState(false);
 
-    // Mock exchange rate: 1 BNB = 600 USDT
-    const EXCHANGE_RATE = 600;
+    // Mock exchange rate: 1 USDT = 87.50 INR
+    const EXCHANGE_RATE = 87.50;
 
     const handleFromChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const val = e.target.value;
@@ -25,7 +25,7 @@ export default function SwapInterface() {
         setIsSwapping(true);
         setTimeout(() => {
             setIsSwapping(false);
-            alert(`Successfully swapped ${fromAmount} BNB for ${toAmount} USDT!`);
+            alert(`Successfully swapped ${fromAmount} USDT for ₹${toAmount} INR!`);
             setFromAmount('');
             setToAmount('');
         }, 2000);
@@ -45,7 +45,7 @@ export default function SwapInterface() {
                 alignItems: 'center'
             }}>
                 <h3 style={{ fontSize: '1.25rem', fontWeight: 600 }}>Swap</h3>
-                <span style={{ color: '#888', fontSize: '0.9rem' }}>Slippage: 0.5%</span>
+                <span style={{ color: '#888', fontSize: '0.9rem' }}>Slippage: 0.1%</span>
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
@@ -58,7 +58,7 @@ export default function SwapInterface() {
                 }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
                         <span style={{ color: '#888', fontSize: '0.9rem' }}>From</span>
-                        <span style={{ color: '#888', fontSize: '0.9rem' }}>Balance: 2.45 BNB</span>
+                        <span style={{ color: '#888', fontSize: '0.9rem' }}>Balance: 1,000.00 USDT</span>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
                         <input
@@ -85,8 +85,8 @@ export default function SwapInterface() {
                             borderRadius: '20px',
                             cursor: 'pointer'
                         }}>
-                            <div style={{ width: 24, height: 24, borderRadius: '50%', background: '#F3BA2F' }} />
-                            <span style={{ fontWeight: 600 }}>BNB</span>
+                            <div style={{ width: 24, height: 24, borderRadius: '50%', background: '#26A17B' }} />
+                            <span style={{ fontWeight: 600 }}>USDT</span>
                         </div>
                     </div>
                 </div>
@@ -123,7 +123,7 @@ export default function SwapInterface() {
                 }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
                         <span style={{ color: '#888', fontSize: '0.9rem' }}>To</span>
-                        <span style={{ color: '#888', fontSize: '0.9rem' }}>Balance: 0.00 USDT</span>
+                        <span style={{ color: '#888', fontSize: '0.9rem' }}>Balance: ₹0.00</span>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
                         <input
@@ -150,8 +150,8 @@ export default function SwapInterface() {
                             borderRadius: '20px',
                             cursor: 'pointer'
                         }}>
-                            <div style={{ width: 24, height: 24, borderRadius: '50%', background: '#26A17B' }} />
-                            <span style={{ fontWeight: 600 }}>USDT</span>
+                            <div style={{ width: 24, height: 24, borderRadius: '50%', background: '#FFF' }} />
+                            <span style={{ fontWeight: 600 }}>INR</span>
                         </div>
                     </div>
                 </div>
