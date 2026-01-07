@@ -1,66 +1,96 @@
 import Image from "next/image";
 import styles from "./page.module.css";
+import Navbar from "@/components/Navbar";
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main>
+      <Navbar />
+
+      <section className={styles.hero}>
+        <div className={styles.glow} />
+        <h1 className={styles.heroTitle}>
+          Maximize Returns on <br />
+          <span className="text-gradient-gold">Binance Smart Chain</span>
+        </h1>
+        <p className={styles.heroSubtitle}>
+          Automated yield aggregation, efficient portfolio management, and gas-optimized swapping.
+          The smartest way to grow your BSC assets.
+        </p>
+
+        <div style={{ display: 'flex', gap: '1rem' }}>
+          <button className="btn btn-primary">Launch App</button>
+          <button className="btn btn-outline">Learn More</button>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className={styles.statsGrid}>
+          <div className={`${styles.statCard} glass-panel`}>
+            <div className={styles.statValue}>$1.2B</div>
+            <div className={styles.statLabel}>Total Value Locked</div>
+          </div>
+          <div className={`${styles.statCard} glass-panel`}>
+            <div className={styles.statValue}>45%</div>
+            <div className={styles.statLabel}>Avg APY</div>
+          </div>
+          <div className={`${styles.statCard} glass-panel`}>
+            <div className={styles.statValue}>24/7</div>
+            <div className={styles.statLabel}>Automated Strategies</div>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section className={`container ${styles.featuresSection}`}>
+        <h2 style={{ fontSize: '2.5rem', textAlign: 'center', marginBottom: '1rem' }}>
+          DeFi Made Simple
+        </h2>
+        <p style={{ textAlign: 'center', color: '#888', maxWidth: '600px', margin: '0 auto' }}>
+          Advanced tools for the modern investor.
+        </p>
+
+        <div className={styles.featureGrid}>
+          <div className={`glass-panel ${styles.featureCard}`}>
+            <div className={styles.featureIcon}>🚀</div>
+            <h3 className={styles.featureTitle}>Yield Aggregator</h3>
+            <p className={styles.featureDesc}>
+              Automatically find the highest yields across BSC. Our smart contracts auto-compound your earnings for maximum APY.
+            </p>
+          </div>
+
+          <div className={`glass-panel ${styles.featureCard}`}>
+            <div className={styles.featureIcon}>📊</div>
+            <h3 className={styles.featureTitle}>Portfolio Manager</h3>
+            <p className={styles.featureDesc}>
+              Track all your assets in one place. Real-time analytics, historical performance, and risk assessment tools.
+            </p>
+          </div>
+
+          <div className={`glass-panel ${styles.featureCard}`}>
+            <div className={styles.featureIcon}>⚡</div>
+            <h3 className={styles.featureTitle}>Smart Swaps</h3>
+            <p className={styles.featureDesc}>
+              Get the best rates with our DEX aggregator. Optimized gas fees ensure you keep more of your profit.
+            </p>
+          </div>
+
+          <div className={`glass-panel ${styles.featureCard}`}>
+            <div className={styles.featureIcon}>💧</div>
+            <h3 className={styles.featureTitle}>Fluid Liquidity</h3>
+            <p className={styles.featureDesc}>
+              Provide liquidity to the most profitable pools with a single click. No complex LP token management.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <footer style={{
+        textAlign: 'center',
+        padding: '2rem',
+        borderTop: '1px solid var(--card-border)',
+        marginTop: '2rem',
+        color: '#666'
+      }}>
+        <p>&copy; 2024 DeFiPulse BSC. All rights reserved.</p>
+      </footer>
+    </main>
   );
 }
