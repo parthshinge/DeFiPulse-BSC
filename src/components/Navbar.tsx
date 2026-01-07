@@ -1,7 +1,21 @@
+"use client";
+
 import Link from 'next/link';
 import React from 'react';
 
 export default function Navbar() {
+    const handleConnect = () => {
+        alert("Wallet connection feature coming soon!");
+    };
+
+    const handleScroll = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+        e.preventDefault();
+        const element = document.getElementById(id);
+        if (element) {
+            element.scrollIntoView({ behavior: 'smooth' });
+        }
+    };
+
     return (
         <nav className="glass-panel" style={{
             display: 'flex',
@@ -30,12 +44,12 @@ export default function Navbar() {
             </div>
 
             <div style={{ display: 'flex', gap: '2rem' }}>
-                <Link href="#dashboard" style={{ opacity: 0.8 }}>Dashboard</Link>
-                <Link href="#earn" style={{ opacity: 0.8 }}>Yield</Link>
-                <Link href="#swap" style={{ opacity: 0.8 }}>Swap</Link>
+                <Link href="#dashboard" style={{ opacity: 0.8 }} onClick={(e) => handleScroll(e, 'dashboard')}>Dashboard</Link>
+                <Link href="#earn" style={{ opacity: 0.8 }} onClick={(e) => handleScroll(e, 'earn')}>Yield</Link>
+                <Link href="#swap" style={{ opacity: 0.8 }} onClick={(e) => handleScroll(e, 'swap')}>Swap</Link>
             </div>
 
-            <button className="btn btn-primary">
+            <button className="btn btn-primary" onClick={handleConnect}>
                 Connect Wallet
             </button>
         </nav>

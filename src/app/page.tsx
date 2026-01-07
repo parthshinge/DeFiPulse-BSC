@@ -2,12 +2,46 @@ import Image from "next/image";
 import styles from "./page.module.css";
 import Navbar from "@/components/Navbar";
 
-export default function Home() {
+async function getDeFiData() {
+  try {
+    const [chainsRes, priceRes] = await Promise.all([
+      fetch('https://api.llama.fi/v2/chains', { next: { revalidate: 3600 } }),
+      fetch('https://coins.llama.fi/prices/current/coingecko:binancecoin', { next: { revalidate: 60 } })
+    ]);
+
+    const chains = await chainsRes.json();
+    const prices = await priceRes.json();
+
+    const bscData = chains.find((c: any) => c.gecko_id === 'binancecoin');
+    const bnbPrice = prices.coins['coingecko:binancecoin']?.price;
+
+    return {
+      tvl: bscData?.tvl || 0,
+      bnbPrice: bnbPrice || 0,
+    };
+  } catch (error) {
+    console.error('Failed to fetch data', error);
+    return { tvl: 6940000000, bnbPrice: 600 }; // Fallback
+  }
+}
+
+function formatCurrency(value: number) {
+  if (value >= 1e9) {
+    return `$${(value / 1e9).toFixed(2)}B`;
+  } else if (value >= 1e6) {
+    return `$${(value / 1e6).toFixed(2)}M`;
+  }
+  return `$${value.toFixed(2)}`;
+}
+
+export default async function Home() {
+  const data = await getDeFiData();
+
   return (
     <main>
       <Navbar />
 
-      <section className={styles.hero}>
+      <section id="dashboard" className={styles.hero}>
         <div className={styles.glow} />
         <h1 className={styles.heroTitle}>
           Maximize Returns on <br />
@@ -25,12 +59,12 @@ export default function Home() {
 
         <div className={styles.statsGrid}>
           <div className={`${styles.statCard} glass-panel`}>
-            <div className={styles.statValue}>$1.2B</div>
+            <div className={styles.statValue}>{formatCurrency(data.tvl)}</div>
             <div className={styles.statLabel}>Total Value Locked</div>
           </div>
           <div className={`${styles.statCard} glass-panel`}>
-            <div className={styles.statValue}>45%</div>
-            <div className={styles.statLabel}>Avg APY</div>
+            <div className={styles.statValue}>${data.bnbPrice.toFixed(2)}</div>
+            <div className={styles.statLabel}>BNB Price</div>
           </div>
           <div className={`${styles.statCard} glass-panel`}>
             <div className={styles.statValue}>24/7</div>
@@ -39,7 +73,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className={`container ${styles.featuresSection}`}>
+      <section id="earn" className={`container ${styles.featuresSection}`}>
         <h2 style={{ fontSize: '2.5rem', textAlign: 'center', marginBottom: '1rem' }}>
           DeFi Made Simple
         </h2>
@@ -64,7 +98,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div className={`glass-panel ${styles.featureCard}`}>
+          <div id="swap" className={`glass-panel ${styles.featureCard}`}>
             <div className={styles.featureIcon}>⚡</div>
             <h3 className={styles.featureTitle}>Smart Swaps</h3>
             <p className={styles.featureDesc}>
